@@ -28,7 +28,7 @@ button { color:inherit; font:inherit; cursor:pointer }
 h1,h2,h3,p { margin:0 }
 p { color:var(--muted); text-wrap:pretty }
 svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round }
-header,footer,.row,.brand,nav,.language,.out,.feature,.store,.jump {
+header,footer,.row,.brand,nav,.language,.out,.store,.jump {
   display:flex; align-items:center; gap:12px;
 }
 header,footer,.row,.feature,#apps,.intro { width:var(--width); margin:auto }
@@ -86,26 +86,23 @@ h3 { font-size:clamp(20px,1.75vw,24px); line-height:1.22; letter-spacing:-.045em
 .card p { font-size:15px; align-self:start }
 .out { font-size:13px; font-weight:550; color:#dfdfe0; margin-top:4px }
 .out svg { color:var(--tone); width:16px }
-.feature { max-width:620px; flex-direction:column; gap:6px }
-.slides { width:100%; aspect-ratio:1024/500; position:relative; touch-action:pan-y pinch-zoom }
-.slides img {
-  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
-  border-radius:18px; opacity:0; user-select:none; pointer-events:none;
+.feature {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px; align-items:start;
 }
-.slides img[aria-hidden="false"] { opacity:1 }
-@media(prefers-reduced-motion:no-preference) {
-  .slides img { transition:opacity .5s ease }
+.feature img {
+  display:block; width:100%; height:auto; border-radius:20px;
+  border:1px solid var(--line);
 }
-.controls { display:flex; align-items:center }
-.controls button {
-  background:none; border:0; padding:0; width:40px; height:42px;
-  display:grid; place-items:center; color:var(--muted); border-radius:12px;
+@media(max-width:740px) {
+  .feature {
+    grid-template-columns:repeat(3,min(86%,360px));
+    overflow-x:auto; scroll-snap-type:x mandatory;
+    padding-bottom:10px; scrollbar-width:thin;
+    scrollbar-color:var(--muted) transparent;
+  }
+  .feature img { scroll-snap-align:start }
 }
-.controls button:hover { color:white; background:#ffffff0c }
-.controls .dot { width:30px }
-.dot::after { content:""; width:8px; height:8px; background:#828285; border-radius:6px }
-.dot[aria-current="true"]::after { width:21px; background:var(--red) }
-.controls svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:2 }
 footer { padding:28px 0; margin-top:48px; border-top:1px solid var(--line) }
 footer a:hover,.jump:hover,.store:hover,.mail:hover { color:var(--red) }
 .card:hover { border-color:var(--tone); background-color:#232426 }
@@ -332,22 +329,9 @@ footer a:hover,.jump:hover,.store:hover,.mail:hover { color:var(--red) }
     </div>
   </section>
   <section class="feature" aria-label="Featured apps">
-    <div class="slides">
-      <img src="Aftertouch.png" alt="Aftertouch" aria-hidden="false">
-      <img src="MarbleMaze.png" alt="Marble Maze" aria-hidden="true">
-      <img src="FinalTwo.png" alt="FinalTwo" aria-hidden="true">
-    </div>
-    <div class="controls">
-      <button type="button" id="prev" aria-label="Previous">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-      </button>
-      <button type="button" id="next" aria-label="Next">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      </button>
-      <button type="button" id="rotation" aria-label="Pause">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
-      </button>
-    </div>
+    <img src="Aftertouch.png" alt="Aftertouch" loading="lazy">
+    <img src="MarbleMaze.png" alt="Marble Maze" loading="lazy">
+    <img src="FinalTwo.png" alt="FinalTwo" loading="lazy">
   </section>
   <section class="commission" id="oppdrag" aria-labelledby="commission-title">
     <div>
@@ -405,71 +389,6 @@ footer a:hover,.jump:hover,.store:hover,.mail:hover { color:var(--red) }
     return /^(nb|nn|no)(-|$)/i.test(primary) ? 'nb' : 'en'
   }
 
-  const carousel = document.querySelector('.feature')
-  const frame = carousel.querySelector('.slides')
-  const slides = [...frame.querySelectorAll('img')]
-  const prev = carousel.querySelector('#prev')
-  const next = carousel.querySelector('#next')
-  const rotation = carousel.querySelector('#rotation')
-  let current = 0
-  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches
-  let timer
-  const dots = slides.map((img, i) => {
-    const dot = document.createElement('button')
-    dot.type = 'button'
-    dot.className = 'dot'
-    dot.setAttribute('aria-label', img.alt)
-    dot.onclick = () => selectSlide(i)
-    next.before(dot)
-    return dot
-  })
-
-  function showSlide(i) {
-    current = (i + slides.length) % slides.length
-    slides.forEach((slide, n) => {
-      slide.setAttribute('aria-hidden', String(n !== current))
-      dots[n].setAttribute('aria-current', String(n === current))
-    })
-  }
-
-  function updateRotation() {
-    clearInterval(timer)
-    if (playing && !document.hidden) timer = setInterval(() => showSlide(current + 1), 5000)
-    const nb = document.documentElement.lang === 'nb'
-    rotation.setAttribute('aria-label', playing ? 'Pause' : (nb ? 'Start' : 'Play'))
-    rotation.querySelector('path').setAttribute('d', playing ? 'M9 5v14M15 5v14' : 'M7 5l11 7-11 7Z')
-  }
-
-  function selectSlide(i) {
-    playing = false
-    updateRotation()
-    showSlide(i)
-  }
-
-  prev.onclick = () => selectSlide(current - 1)
-  next.onclick = () => selectSlide(current + 1)
-  rotation.onclick = () => {
-    playing = !playing
-    updateRotation()
-  }
-  document.addEventListener('visibilitychange', updateRotation)
-  carousel.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') selectSlide(current - 1)
-    if (event.key === 'ArrowRight') selectSlide(current + 1)
-  })
-  let startX
-  frame.onpointerdown = event => {
-    startX = event.clientX
-    frame.setPointerCapture(event.pointerId)
-  }
-  frame.onpointerup = event => {
-    const dx = event.clientX - startX
-    if (Math.abs(dx) > 40) selectSlide(current + (dx < 0 ? 1 : -1))
-    startX = undefined
-  }
-  frame.onpointercancel = () => { startX = undefined }
-  showSlide(0)
-
   function setLanguage(lang) {
     const norwegian = lang === 'nb'
     document.documentElement.lang = lang
@@ -483,10 +402,8 @@ footer a:hover,.jump:hover,.store:hover,.mail:hover { color:var(--red) }
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.dataset.lang === lang))
     }
-    carousel.setAttribute('aria-label', norwegian ? 'Utvalgte apper' : 'Featured apps')
-    prev.setAttribute('aria-label', norwegian ? 'Forrige' : 'Previous')
-    next.setAttribute('aria-label', norwegian ? 'Neste' : 'Next')
-    updateRotation()
+    document.querySelector('.feature').setAttribute('aria-label',
+      norwegian ? 'Utvalgte apper' : 'Featured apps')
     mail.title = norwegian ? 'Send e-post' : 'Send an email'
     mail.setAttribute('aria-label', mail.title)
     document.querySelector('nav').setAttribute('aria-label',
