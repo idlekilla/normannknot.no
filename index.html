@@ -86,21 +86,26 @@ h3 { font-size:clamp(20px,1.75vw,24px); line-height:1.22; letter-spacing:-.045em
 .card p { font-size:15px; align-self:start }
 .out { font-size:13px; font-weight:550; color:#dfdfe0; margin-top:4px }
 .out svg { color:var(--tone); width:16px }
-.feature {
-  padding:clamp(24px,4vw,50px); border:1px solid var(--line); border-radius:22px;
-  background:linear-gradient(115deg,#172a27,#191f20); gap:clamp(24px,4vw,48px);
-  position:relative; isolation:isolate; overflow:hidden;
+.feature { max-width:620px; flex-direction:column; gap:6px }
+.slides { width:100%; aspect-ratio:1024/500; position:relative; touch-action:pan-y pinch-zoom }
+.slides img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+  border-radius:18px; opacity:0; user-select:none; pointer-events:none;
 }
-.feature::after {
-  content:""; position:absolute; z-index:-1; top:-35%; right:-80px;
-  height:170%; aspect-ratio:1; border-radius:50%; border:2px solid #ffffff12;
-  background:linear-gradient(90deg,transparent 49.7%,#ffffff12 49.7% 50.2%,transparent 50.2%);
-  transform:rotate(23deg);
+.slides img[aria-hidden="false"] { opacity:1 }
+@media(prefers-reduced-motion:no-preference) {
+  .slides img { transition:opacity .5s ease }
 }
-.feature img { width:clamp(90px,12vw,140px); height:auto; border-radius:23% }
-.feature small { color:#abcfbf }
-.feature h2 { margin:6px 0 12px }
-.feature p { max-width:58ch; color:#c8d4d0 }
+.controls { display:flex; align-items:center }
+.controls button {
+  background:none; border:0; padding:0; width:40px; height:42px;
+  display:grid; place-items:center; color:var(--muted); border-radius:12px;
+}
+.controls button:hover { color:white; background:#ffffff0c }
+.controls .dot { width:30px }
+.dot::after { content:""; width:8px; height:8px; background:#828285; border-radius:6px }
+.dot[aria-current="true"]::after { width:21px; background:var(--red) }
+.controls svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:2 }
 footer { padding:28px 0; margin-top:48px; border-top:1px solid var(--line) }
 footer a:hover,.jump:hover,.store:hover,.mail:hover { color:var(--red) }
 .card:hover { border-color:var(--tone); background-color:#232426 }
@@ -116,7 +121,7 @@ footer a:hover,.jump:hover,.store:hover,.mail:hover { color:var(--red) }
   .contours { height:65%; mask-image:linear-gradient(90deg,transparent 50%,black) }
   .grid { grid-template-columns:1fr }
   .card { padding:22px }
-  .feature { flex-direction:column; align-items:start }
+
   header { height:70px }
   .brand { font-size:17px }
   .brand img { width:35px; height:35px }
@@ -326,12 +331,22 @@ footer a:hover,.jump:hover,.store:hover,.mail:hover { color:var(--red) }
         </a>
     </div>
   </section>
-  <section class="feature">
-    <img alt="" width="512" height="512" src="data:image/webp;base64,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">
-    <div>
-      <small data-nb="Under utvikling · Spill for Android">In development · Android game</small>
-      <h2>FinalTwo</h2>
-      <p data-nb="Fire lag. Seks kamper. Resultatene fra de to siste kampene mangler. Klarer du å finne dem ved hjelp av tabellen? En ny logikkoppgave hver dag for deg som liker fotball.">Four teams. Six matches. The last two scores are missing. Can you work them out from the league table? A daily logic puzzle for football fans.</p>
+  <section class="feature" aria-label="Featured apps">
+    <div class="slides">
+      <img src="Aftertouch.png" alt="Aftertouch" aria-hidden="false">
+      <img src="MarbleMaze.png" alt="Marble Maze" aria-hidden="true">
+      <img src="FinalTwo.png" alt="FinalTwo" aria-hidden="true">
+    </div>
+    <div class="controls">
+      <button type="button" id="prev" aria-label="Previous">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button type="button" id="next" aria-label="Next">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button type="button" id="rotation" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+      </button>
     </div>
   </section>
   <section class="commission" id="oppdrag" aria-labelledby="commission-title">
@@ -390,6 +405,71 @@ footer a:hover,.jump:hover,.store:hover,.mail:hover { color:var(--red) }
     return /^(nb|nn|no)(-|$)/i.test(primary) ? 'nb' : 'en'
   }
 
+  const carousel = document.querySelector('.feature')
+  const frame = carousel.querySelector('.slides')
+  const slides = [...frame.querySelectorAll('img')]
+  const prev = carousel.querySelector('#prev')
+  const next = carousel.querySelector('#next')
+  const rotation = carousel.querySelector('#rotation')
+  let current = 0
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches
+  let timer
+  const dots = slides.map((img, i) => {
+    const dot = document.createElement('button')
+    dot.type = 'button'
+    dot.className = 'dot'
+    dot.setAttribute('aria-label', img.alt)
+    dot.onclick = () => selectSlide(i)
+    next.before(dot)
+    return dot
+  })
+
+  function showSlide(i) {
+    current = (i + slides.length) % slides.length
+    slides.forEach((slide, n) => {
+      slide.setAttribute('aria-hidden', String(n !== current))
+      dots[n].setAttribute('aria-current', String(n === current))
+    })
+  }
+
+  function updateRotation() {
+    clearInterval(timer)
+    if (playing && !document.hidden) timer = setInterval(() => showSlide(current + 1), 5000)
+    const nb = document.documentElement.lang === 'nb'
+    rotation.setAttribute('aria-label', playing ? 'Pause' : (nb ? 'Start' : 'Play'))
+    rotation.querySelector('path').setAttribute('d', playing ? 'M9 5v14M15 5v14' : 'M7 5l11 7-11 7Z')
+  }
+
+  function selectSlide(i) {
+    playing = false
+    updateRotation()
+    showSlide(i)
+  }
+
+  prev.onclick = () => selectSlide(current - 1)
+  next.onclick = () => selectSlide(current + 1)
+  rotation.onclick = () => {
+    playing = !playing
+    updateRotation()
+  }
+  document.addEventListener('visibilitychange', updateRotation)
+  carousel.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') selectSlide(current - 1)
+    if (event.key === 'ArrowRight') selectSlide(current + 1)
+  })
+  let startX
+  frame.onpointerdown = event => {
+    startX = event.clientX
+    frame.setPointerCapture(event.pointerId)
+  }
+  frame.onpointerup = event => {
+    const dx = event.clientX - startX
+    if (Math.abs(dx) > 40) selectSlide(current + (dx < 0 ? 1 : -1))
+    startX = undefined
+  }
+  frame.onpointercancel = () => { startX = undefined }
+  showSlide(0)
+
   function setLanguage(lang) {
     const norwegian = lang === 'nb'
     document.documentElement.lang = lang
@@ -403,6 +483,10 @@ footer a:hover,.jump:hover,.store:hover,.mail:hover { color:var(--red) }
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.dataset.lang === lang))
     }
+    carousel.setAttribute('aria-label', norwegian ? 'Utvalgte apper' : 'Featured apps')
+    prev.setAttribute('aria-label', norwegian ? 'Forrige' : 'Previous')
+    next.setAttribute('aria-label', norwegian ? 'Neste' : 'Next')
+    updateRotation()
     mail.title = norwegian ? 'Send e-post' : 'Send an email'
     mail.setAttribute('aria-label', mail.title)
     document.querySelector('nav').setAttribute('aria-label',
