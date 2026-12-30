@@ -127,7 +127,7 @@ footer a:hover,.jump:hover,.store:hover,.mail:hover { color:var(--red) }
 }
 @media(max-width:740px) {
   .intro { display:block; position:relative; padding:40px 0 }
-  .art { position:absolute; width:43%; right:-4%; top:calc(74px - 1.6vw) }
+  .art { position:absolute; z-index:-1; pointer-events:none; width:min(43%, 32vw + 25px); right:-4%; top:calc(70px - 4vw) }
   h1 { font-size:12vw; margin:19px 0 25px }
   .intro p { max-width:38ch }
   .contours { height:65%; mask-image:linear-gradient(90deg,transparent 50%,black) }
