@@ -175,6 +175,27 @@ footer a:hover,.jump:hover,.store:hover,.mail:hover { color:var(--red) }
 @media(max-width:850px) {
   .commission { grid-template-columns:1fr; margin-top:34px; padding-top:32px }
 }
+.story {
+  width:var(--width); margin:56px auto 0; padding-top:48px;
+  border-top:1px solid var(--line); display:grid;
+  grid-template-columns:1fr 1fr; gap:0 clamp(32px,4vw,60px); align-items:center;
+}
+.story-heading { align-self:end }
+.story .eyebrow { font-size:12px; letter-spacing:.13em; text-transform:uppercase }
+.story h2 { margin:14px 0 22px; font-size:clamp(32px,3.55vw,46px) }
+.story i { font-family:Georgia,serif; font-weight:400 }
+.story-copy { align-self:start }
+.story-copy p { color:#d1d0ce; line-height:1.6 }
+.story-copy p + p { margin-top:14px }
+.story-copy .punchline { color:var(--red); font-size:1.55em; font-weight:720; line-height:1.25; letter-spacing:-.035em }
+.story-copy .signature { margin-top:22px; color:#f6f4f1; font:italic 26px/1.3 Georgia,serif }
+.story img { grid-area:1 / 2 / 3 / 3; width:100%; height:auto; border-radius:16px; display:block }
+@media(max-width:850px) {
+  .story { display:block; margin-top:34px; padding-top:32px; max-width:620px }
+  .story img { margin:0 auto 24px; max-width:480px }
+  .story h2 { font-size:clamp(27px,7.5vw,40px) }
+  .story .eyebrow { font-size:11px; letter-spacing:.08em }
+}
 </style>
 </head>
 <body id="top">
@@ -392,6 +413,22 @@ footer a:hover,.jump:hover,.store:hover,.mail:hover { color:var(--red) }
       </div>
     </div>
   </section>
+  <section class="story" aria-labelledby="story-title">
+    <div class="story-heading">
+      <div class="eyebrow" data-nb="Utvikleren bak Normann Knot">The developer behind Normann Knot</div>
+      <h2 id="story-title"><span data-nb="Fra">From</span> <i>Amiga</i> <span data-nb="til">to</span> Android</h2>
+    </div>
+    <img src="amiga.png" loading="lazy" decoding="async" alt="A boy at his Amiga with a lottery ticket on the screen">
+    <div class="story-copy">
+      <p data-nb="Jeg var en Amiga-nerd som elsket Sierra-spill. Innimellom alle eventyrene prøvde jeg meg på programmering i Amiga BASIC.">I was an Amiga nerd who loved Sierra games. In between adventures, I tried my hand at programming in Amiga BASIC.</p>
+      <p data-nb="Et av mine første programmer tegnet en lottokupong på skjermen og trakk sju tall. Om det satte kryss eller sirkler rundt tallene, husker jeg ikke lenger.">One of my first programs drew a lottery ticket on the screen and picked seven numbers. I can’t remember whether it marked them with crosses or circles.</p>
+      <p data-nb="Mormor og jeg leverte inn kupongen sammen.">My grandma and I handed in the ticket together.</p>
+      <p class="punchline" data-nb="Vi vant aldri.">We never won.</p>
+      <p data-nb="Men nysgjerrigheten ble værende. Jeg har alltid vært fascinert av ny teknologi og mulighetene den gir. I dag utvikler jeg apper og spill for Android med den samme entusiasmen som da jeg satt foran Amigaen.">But the curiosity stuck with me. I’ve always been fascinated by new technology and what it makes possible. Today I build Android apps and games with the same enthusiasm I had sitting in front of my Amiga.</p>
+      <p data-nb="Mye har forandret seg siden den gang. Skapergleden er den samme.">A lot has changed since then. The joy of making things is still the same.</p>
+      <p class="signature">Rune Normann</p>
+    </div>
+  </section>
 </main>
 <footer>
   <span data-nb="© Normann Knot · Norge">© Normann Knot · Norway</span>
@@ -431,6 +468,9 @@ footer a:hover,.jump:hover,.store:hover,.mail:hover { color:var(--red) }
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.dataset.lang === lang))
     }
+    document.querySelector('.story img').alt = norwegian
+      ? 'En gutt foran Amigaen med en lottokupong på skjermen'
+      : 'A boy at his Amiga with a lottery ticket on the screen'
     mail.title = norwegian ? 'Send e-post' : 'Send an email'
     mail.setAttribute('aria-label', mail.title)
     document.querySelector('nav').setAttribute('aria-label',
